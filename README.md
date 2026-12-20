@@ -116,14 +116,22 @@ If the predicted risk exceeds a predefined threshold:
 ```
 .
 ├── README.md
-├── astronaut_disorientation_dataset.csv
-├── cognitive_twin_engine.py
-├── SheNav_AI_code.ipynb
-├── SheNav_VR.ipynb
-├── server.js
-├── index.html
 ├── requirements.txt
-└── package.json
+├── .gitignore
+├── data/
+│   └── astronaut_disorientation_dataset.csv
+├── engine/
+│   └── cognitive_twin_engine.py
+├── scripts/
+│   ├── SheNav_AI_code.py
+│   ├── SheNav_VR.py
+│   └── app.py
+├── server/
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+└── web/
+    └── index.html
 ```
 
 ---
@@ -131,14 +139,17 @@ If the predicted risk exceeds a predefined threshold:
 ## File Descriptions
 
 * **README.md** – Project overview, methodology, architecture, and usage instructions.
-* **astronaut_disorientation_dataset.csv** – Synthetic astronaut behavioral dataset used for training and evaluation.
-* **cognitive_twin_engine.py** – Core Cognitive Twin inference engine.
-* **SheNav_AI_code.ipynb** – Data preprocessing, feature engineering, model training, and experimentation.
-* **SheNav_VR.ipynb** – VR simulation workflow used for synthetic data generation.
-* **server.js** – WebSocket server connecting the VR simulator and Cognitive Twin AI engine.
-* **index.html** – Browser-based interface for interacting with the prototype.
+* **data/astronaut_disorientation_dataset.csv** – Synthetic astronaut behavioral dataset used for training and evaluation.
+* **engine/cognitive_twin_engine.py** – Core Cognitive Twin inference engine.
+* **scripts/SheNav_AI_code.py** – Data preprocessing, feature engineering, model training, and experimentation.
+* **scripts/SheNav_VR.py** – VR simulation workflow used for synthetic data generation.
+* **scripts/app.py** – Streamlit dashboard (Mission Control) launched at the end of `SheNav_AI_code.py`.
+* **server/server.js** – WebSocket server connecting the VR simulator and Cognitive Twin AI engine.
+* **web/index.html** – Browser-based interface for interacting with the prototype.
 * **requirements.txt** – Python dependencies.
-* **package.json** – Node.js dependencies.
+* **server/package.json** – Node.js dependencies.
+
+> Note: `SheNav_AI_code.py` and `SheNav_VR.py` were exported from Google Colab notebooks and still read the dataset from `/content/astronaut_disorientation_dataset.csv`. Adjust that path to `data/astronaut_disorientation_dataset.csv` when running locally. `SheNav_AI_code.py` also expects an ngrok token in `NGROK_TOKEN` (placeholder left in the file).
 
 ---
 
@@ -192,6 +203,7 @@ pip install -r requirements.txt
 Install Node.js dependencies:
 
 ```bash
+cd server
 npm install
 ```
 
@@ -202,19 +214,22 @@ npm install
 Start the WebSocket server:
 
 ```bash
-node server.js
+cd server
+npm start
 ```
+
+Open `web/index.html` in a browser to connect the VR stream simulator.
 
 Run the AI engine:
 
 ```bash
-python cognitive_twin_engine.py
+python engine/cognitive_twin_engine.py
 ```
 
-Or open the Jupyter notebook:
+Or run the training / experimentation script:
 
 ```bash
-jupyter notebook SheNav_AI_code.ipynb
+python scripts/SheNav_AI_code.py
 ```
 
 ---
